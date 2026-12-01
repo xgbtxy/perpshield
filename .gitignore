@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules/
+package-lock.json
+dist/
+coverage/
+_reference/
+
+# Local internal planning docs (keep local only)
+docs/BUILD_SPEC.md
+
+# Secrets, local config, and burner keypairs
+.env
+.env.*
+!.env.example
+.perpshield/
+*.keypair.json
+*.key
+*.pem
+
+# Logs & OS clutter
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

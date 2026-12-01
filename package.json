@@ -1,0 +1,38 @@
+{
+  "name": "perpshield",
+  "version": "0.1.0",
+  "description": "Autonomous policy-guarded Solana perpetual-position hedging & PREDICT pm-AMM risk terminal",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "drill": "tsx src/cli.ts drill",
+    "proof": "tsx src/cli.ts proof",
+    "proof:check": "tsx src/cli.ts proof --check",
+    "dashboard": "tsx src/server.ts"
+  },
+  "keywords": [
+    "solana",
+    "perps",
+    "prediction-markets",
+    "pm-amm",
+    "risk-management",
+    "hedging",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@anchor-lang/core": "1.2.2",
+    "@pm-amm/sdk": "0.2.0",
+    "@solana/spl-token": "0.4.15",
+    "@solana/web3.js": "1.99.0",
+    "bs58": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
