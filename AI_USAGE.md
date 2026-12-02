@@ -16,7 +16,7 @@
 
 `PerpShield` treats any LLM or autonomous agent planner as **untrusted input** when proposing trades:
 
-1. **Pure Deterministic Policy Kernel (`src/policy/engine.ts`):** Every hedge order must pass six deterministic, unit-tested TypeScript rules (oracle divergence breaker, expiry-cliff liquidity decay check, fee-aware `minOutput` calculation, `0%`-fee `yesToNo` flip enforcement, Devnet/Mainnet cluster lock, quote freshness, and daily budget/cooldown caps) before any transaction is built or signed.
+1. **Pure Deterministic Policy Kernel (`src/policy/guard.ts`):** Every hedge order must pass six deterministic, unit-tested TypeScript rules (oracle divergence breaker, expiry-cliff liquidity decay check, fee-aware `minOutput` calculation, `0%`-fee `yesToNo` flip enforcement, Devnet/Mainnet cluster lock, quote freshness, and daily budget/cooldown caps) before any transaction is built or signed.
 2. **On-Chain & SDK Ground Truth:** Market reserves (`I80F48`), curve pricing (`@pm-amm/sdk/math`), and Devnet execution proofs (`GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`) are verified directly against live Solana Devnet RPC state and deterministic unit tests — never hallucinated or mocked.
 3. **Automated Privacy & Zero-Secret Gates:** Local `pre-commit` and `pre-push` hooks verify zero committed secrets, API keys, or keypair files before every commit.
 

@@ -35,7 +35,7 @@ Every autonomous hedge intent must pass `PerpShield`'s pure, deterministic pre-t
 1. **Amount Unit Separation (Anti-`10^6` Scale Bug):**
    - High-level liquidity & vault instructions (`createMarket`, `depositLiquidity`, `createVault`, `vaultCommit`) accept **human USDC** floats/integers.
    - Execution instructions (`swap`, `redeemPair`) accept **raw 6-decimal micro-units** (`amountMicro = Math.floor(usdc * 1_000_000)`).
-   - `PerpShield` enforces strongly typed wrapper structs (`HumanUsdc` vs `MicroUnits`) across `src/pmamm/client.ts` and `src/pmamm/math.ts` so raw and human units cannot be silently mixed.
+   - `PerpShield` enforces strongly typed wrapper structs (`HumanUsdc` vs `MicroUnits`) across `src/config/constants.ts`, `src/pm-amm/client.ts`, and `src/pm-amm/lvr.ts` so raw and human units cannot be silently mixed.
 2. **Fixed-Point `I80F48` & Account Decoding Safety:**
    - On-chain `reserveYes`, `reserveNo`, and `lZero` fields are `I80F48` `BN` values converted exclusively via `i80f48ToNumber()`.
    - `market.account.name` (64-byte null-padded byte array) is decoded safely and rendered strictly via `textContent` (zero `innerHTML` XSS sinks in `web/`).

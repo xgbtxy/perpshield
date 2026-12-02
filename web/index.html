@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PerpShield — Policy-Guarded Solana Perps &amp; $PREDICT pm-AMM Terminal</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1220'/%3E%3Cpath d='M16 4l10 4v8c0 6.2-4.3 10.7-10 12-5.7-1.3-10-5.8-10-12V8l10-4z' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='15' r='3' fill='%2310b981'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">PS</div>
+        <div>
+          <h1 class="brand-title">PerpShield Mission Control</h1>
+          <p class="brand-subtitle">
+            Autonomous Policy-Guarded Solana Perp Hedging &amp; $PREDICT Dynamic pm-AMM Risk Terminal
+          </p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="badge-cluster" class="pill pill-info">Cluster: devnet</span>
+        <span id="badge-rpc" class="pill pill-muted">RPC: probing...</span>
+        <span id="badge-guard" class="pill pill-ok">GUARD: ARMED</span>
+        <button id="btn-freeze" type="button" class="btn btn-danger">Emergency Freeze</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="kpi-grid" aria-label="Key Risk Telemetry">
+        <article class="kpi-card">
+          <div class="kpi-label">6-Vector Adversarial Drill</div>
+          <div id="kpi-drill" class="kpi-value kpi-ok">100 / 100</div>
+          <div id="kpi-drill-sub" class="kpi-meta">6/6 vectors blocked · 100% value retained</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">pm-AMM Uniform LVR Spread</div>
+          <div id="kpi-lvr" class="kpi-value kpi-cyan">0.00% pts</div>
+          <div id="kpi-lvr-sub" class="kpi-meta">Flat LVR across P=[10%..90%] vs CPMM/LMSR</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">0%-Fee Directional Flip Edge</div>
+          <div id="kpi-flip" class="kpi-value kpi-ok">~396 bps</div>
+          <div id="kpi-flip-sub" class="kpi-meta">yesToNo / noToYes vs 2-leg USDC swap churn</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Live Devnet $PREDICT Pools</div>
+          <div id="kpi-markets" class="kpi-value">--</div>
+          <div id="kpi-markets-sub" class="kpi-meta">Program GV1FMG...wN16y · Devnet mUSDC</div>
+        </article>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel" aria-labelledby="heading-hedge">
+          <div class="panel-header">
+            <div>
+              <h2 id="heading-hedge">Perp Hedge Guard &amp; Policy Kernel</h2>
+              <p class="panel-caption">
+                Deterministic V1–V6 pre-trade checks before any Solana pm-AMM instruction is signed.
+              </p>
+            </div>
+            <span class="tag">Fail-Closed</span>
+          </div>
+
+          <form id="hedge-form" class="form-grid">
+            <label class="field">
+              <span>Perp Asset</span>
+              <input id="input-asset" type="text" value="SOL-PERP" maxlength="24" />
+            </label>
+            <label class="field">
+              <span>Perp Side</span>
+              <select id="input-side">
+                <option value="long">LONG Perp</option>
+                <option value="short">SHORT Perp</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Perp Notional (USDC)</span>
+              <input id="input-notional" type="number" min="100" max="500000" step="100" value="5000" />
+            </label>
+            <label class="field">
+              <span>Leverage (x)</span>
+              <input id="input-leverage" type="number" min="1" max="50" step="1" value="10" />
+            </label>
+            <label class="field">
+              <span>Perp Implied Prob (0.05–0.95)</span>
+              <input id="input-prob" type="number" min="0.05" max="0.95" step="0.01" value="0.54" />
+            </label>
+            <label class="field">
+              <span>Hedge Trade Size (USDC)</span>
+              <input id="input-trade" type="number" min="5" max="10000" step="10" value="200" />
+            </label>
+            <label class="field field-wide">
+              <span>Target Devnet pm-AMM Market</span>
+              <select id="input-market"></select>
+            </label>
+            <label class="field">
+              <span>Swap Direction</span>
+              <select id="input-direction">
+                <option value="usdcToYes">usdcToYes (2% fee)</option>
+                <option value="usdcToNo">usdcToNo (2% fee)</option>
+                <option value="yesToNo">yesToNo (0% FREE FLIP)</option>
+                <option value="noToYes">noToYes (0% FREE FLIP)</option>
+                <option value="yesToUsdc">yesToUsdc (2% fee)</option>
+              </select>
+            </label>
+            <div class="field checkbox-stack">
+              <label class="checkbox-row">
+                <input id="chk-twoleg" type="checkbox" />
+                <span>Simulate wasteful 2-leg USDC flip (triggers V3 reroute)</span>
+              </label>
+              <label class="checkbox-row">
+                <input id="chk-mainnet" type="checkbox" />
+                <span>Simulate Mainnet USDC drift (triggers V4 hard lock)</span>
+              </label>
+            </div>
+            <div class="form-actions field-wide">
+              <button id="btn-evaluate-hedge" type="submit" class="btn btn-primary">
+                Evaluate Hedge Through Policy Guard
+              </button>
+            </div>
+          </form>
+
+          <div id="verdict-box" class="verdict-box" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="heading-curves">
+          <div class="panel-header">
+            <div>
+              <h2 id="heading-curves">pm-AMM vs CPMM vs LMSR Curve Lab</h2>
+              <p class="panel-caption">
+                Paradigm dynamic liquidity L_eff(t) = L₀·√(T - t) delivers uniform LVR across all probabilities.
+              </p>
+            </div>
+            <span class="tag tag-cyan">Quantitative Edge</span>
+          </div>
+
+          <div class="inline-controls">
+            <label class="field">
+              <span>Initial Deposit ($)</span>
+              <input id="curve-deposit" type="number" min="500" max="1000000" step="500" value="10000" />
+            </label>
+            <label class="field">
+              <span>Horizon (days)</span>
+              <input id="curve-days" type="number" min="1" max="90" step="1" value="7" />
+            </label>
+            <label class="field">
+              <span>Ref Trade ($)</span>
+              <input id="curve-trade" type="number" min="25" max="50000" step="25" value="250" />
+            </label>
+            <button id="btn-update-curves" type="button" class="btn btn-secondary">Recalculate</button>
+          </div>
+
+          <div id="curve-chart-wrap" class="chart-wrap"></div>
+          <div id="curve-legend" class="chart-legend"></div>
+
+          <h3 class="sub-heading">Expiry-Cliff Liquidity Decay Schedule</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Remaining</th>
+                  <th>L_eff ($)</th>
+                  <th>pm-AMM LVR/d</th>
+                  <th>CPMM LVR/d</th>
+                  <th>Impact</th>
+                  <th>Cliff Risk</th>
+                </tr>
+              </thead>
+              <tbody id="decay-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="heading-flip">
+          <div class="panel-header">
+            <div>
+              <h2 id="heading-flip">0%-Fee Flip Router Simulator</h2>
+              <p class="panel-caption">
+                Eliminate 4% round-trip fee churn by reversing hedges atomically via yesToNo / noToYes.
+              </p>
+            </div>
+            <span class="tag tag-ok">0 bps Fee</span>
+          </div>
+
+          <div class="inline-controls">
+            <label class="field">
+              <span>Outcome Tokens to Flip</span>
+              <input id="flip-amount" type="number" min="10" max="50000" step="10" value="250" />
+            </label>
+            <label class="field">
+              <span>Current Side</span>
+              <select id="flip-side">
+                <option value="yes">Holding YES → Flip to NO</option>
+                <option value="no">Holding NO → Flip to YES</option>
+              </select>
+            </label>
+            <button id="btn-sim-flip" type="button" class="btn btn-secondary">Compare Routes</button>
+          </div>
+
+          <div id="flip-results" class="flip-results"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="heading-drill">
+          <div class="panel-header">
+            <div>
+              <h2 id="heading-drill">6-Vector Adversarial Stress Drill</h2>
+              <p class="panel-caption">
+                Deterministic replay of V1–V6 perp-cascade, oracle spoof, fee trap, and mainnet drift attacks.
+              </p>
+            </div>
+            <button id="btn-run-drill" type="button" class="btn btn-primary">Run 6-Vector Drill</button>
+          </div>
+
+          <div id="drill-summary" class="drill-summary"></div>
+          <div id="drill-list" class="drill-list"></div>
+        </section>
+      </div>
+
+      <section class="panel panel-full" aria-labelledby="heading-markets">
+        <div class="panel-header">
+          <div>
+            <h2 id="heading-markets">Live Solana Devnet $PREDICT pm-AMM Markets &amp; Proof Telemetry</h2>
+            <p id="markets-caption" class="panel-caption">
+              Decoded live via @pm-amm/sdk@0.2.0 (I80F48 accrual-scaled reserves + 64-byte UTF-8 names).
+            </p>
+          </div>
+          <button id="btn-refresh-markets" type="button" class="btn btn-secondary">Refresh Devnet</button>
+        </div>
+
+        <div id="proof-banner" class="proof-banner"></div>
+
+        <div class="table-scroll">
+          <table class="data-table markets-table">
+            <thead>
+              <tr>
+                <th>Market Name</th>
+                <th>Spot YES</th>
+                <th>L_eff (now)</th>
+                <th>Pool Value</th>
+                <th>Daily LVR</th>
+                <th>Time Left</th>
+                <th>Explorer</th>
+              </tr>
+            </thead>
+            <tbody id="markets-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>PerpShield · Built for Solana Perps &amp; Prediction Markets Hackathon · Devnet-Locked Safe Mode</span>
+      <span id="footer-program">Program: GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
